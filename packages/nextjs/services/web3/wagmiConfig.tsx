@@ -14,7 +14,8 @@ export const enabledChains = targetNetworks.find((network: Chain) => network.id 
 
 
 const createChainTransports = (chainId: number): Transport[] => {
-  const transports = [http()]; // Start with public RPC
+  // Start with public RPC. On mainnet, keep the one in use before viem changed its default to eth.merkle.io.
+  const transports = [http(chainId === mainnet.id ? "https://cloudflare-eth.com" : undefined)];
 
   // Add QuickNode if available
   const quickNodeUrl = getQuickNodeHttpUrl(chainId);
