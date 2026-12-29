@@ -1,8 +1,8 @@
 import { wagmiConnectors } from "./wagmiConnectors";
 import { Chain, Transport, createClient, fallback, http } from "viem";
-import { hardhat, mainnet } from "viem/chains";
+import { hardhat } from "viem/chains";
 import { createConfig } from "wagmi";
-import scaffoldConfig from "~~/scaffold.config";
+import scaffoldConfig, { mainnet } from "~~/scaffold.config";
 import { getAlchemyHttpUrl, getQuickNodeHttpUrl } from "~~/utils/scaffold-eth";
 
 const { targetNetworks } = scaffoldConfig;

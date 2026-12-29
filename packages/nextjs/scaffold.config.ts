@@ -11,9 +11,16 @@ export type ScaffoldConfig = {
     precogTrackerApiKey: string
 };
 
+// Mainnet with the public RPC set explicitly, because the default one changes between viem versions.
+// Used for mainnet reads (ENS resolution, etc) and by the burner wallet.
+export const mainnet = {
+    ...chains.mainnet,
+    rpcUrls: { default: { http: ["https://cloudflare-eth.com"] } },
+} as const satisfies chains.Chain;
+
 const scaffoldConfig = {
     // The networks on which your DApp is live
-    targetNetworks: [chains.base, chains.arbitrum, chains.mainnet, chains.baseSepolia],
+    targetNetworks: [chains.base, chains.arbitrum, mainnet, chains.baseSepolia],
     // targetNetworks: [chains.hardhat],
 
     // The interval at which your front-end polls the RPC servers for new data
